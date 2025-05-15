@@ -1,7 +1,20 @@
 import { db } from "@/prisma/client";
 
 export default async function Home() {
-  const posts = await db.post.findMany({});
+  const posts = await db.post.findMany({
+    where: { authorId: { in: [1, 2] } },
+    include: {
+      author: {
+        select: { name: true },
+      },
+    },
+  });
+  /*
+    SELECT p.*, a.name 
+    FROM post p
+    JOIN author a ON p.authorId = a.id
+    WHERE p.authorId IN (1, 2);
+  */
 
   return (
     <main>
@@ -10,7 +23,7 @@ export default async function Home() {
         {posts.map((post) => (
           <article key={post.id}>
             <span className="text-sm text-slate-700">
-              Created by: {post.author}
+              Created by: {post.author.name}
             </span>
             <h3 className="text-lg font-bold">{post.title}</h3>
             <p className="text-slate-800">{post.content}</p>

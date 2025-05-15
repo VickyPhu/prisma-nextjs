@@ -18,6 +18,35 @@ model Post {
   id        Int      @id @default(autoincrement())
   title     String
   content   String
-  author    String
   createdAt DateTime @default(now())
+  authorId  Int
+
+  author User @relation(fields: [authorId], references: [id])
 }
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  createdAt DateTime @default(now())
+
+  post Post[]
+}
+
+/**
+ * CREATE TABLE User (
+ * id INT PRIMARY KEY AUTO_INCREMENT,
+ * name VARCHAR(255) NOT NULL,
+ * createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
+ * );
+ */
+
+/**
+ * CREATE TABLE Post (
+ * id INT PRIMARY KEY AUTO_INCREMENT,
+ * title VARCHAR(255) NOT NULL,
+ * content TEXT NOT NULL,
+ * createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
+ * authorId INT,
+ * FOREIGN KEY (authorId) REFERENCES User(id) ON DELETE CASCADE
+ * );
+ */
