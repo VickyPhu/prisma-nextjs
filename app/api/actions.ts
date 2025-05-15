@@ -11,11 +11,6 @@ export const savePost = async (data: PostCreate) => {
   await db.post.create({ data: { ...postData, authorId: 1 } });
   // todo: get authorId from logged in user...
 
-  /*
-    INSERT INTO post (title, content, authorId)
-    VALUES ('En titel', 'En lång text...', 1);
-  */
-
   revalidatePath("/");
   redirect("/");
 };

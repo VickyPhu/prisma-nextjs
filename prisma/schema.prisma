@@ -31,22 +31,3 @@ model User {
 
   posts Post[]
 }
-
-/**
- * CREATE TABLE User (
- * id INT PRIMARY KEY AUTO_INCREMENT,
- * name VARCHAR(255) NOT NULL,
- * createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
- * );
- */
-
-/**
- * CREATE TABLE Post (
- * id INT PRIMARY KEY AUTO_INCREMENT,
- * title VARCHAR(255) NOT NULL,
- * content TEXT NOT NULL,
- * createdAt DATETIME DEFAULT CURRENT_TIMESTAMP,
- * authorId INT,
- * FOREIGN KEY (authorId) REFERENCES User(id) ON DELETE CASCADE
- * );
- */

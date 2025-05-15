@@ -9,12 +9,6 @@ export default async function Home() {
       },
     },
   });
-  /*
-    SELECT p.*, a.name 
-    FROM post p
-    JOIN author a ON p.authorId = a.id
-    WHERE p.authorId IN (1, 2);
-  */
 
   return (
     <main>
