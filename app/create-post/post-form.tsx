@@ -10,6 +10,7 @@ export default function PostForm() {
   });
 
   const handleSavePost = async (post: PostCreate) => {
+    // todo: use RQ mutation for loading state
     await savePost(post);
     // todo: show toast to user...
   };
