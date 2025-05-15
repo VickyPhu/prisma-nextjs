@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,8 +28,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <header className="bg-slate-100 p-2">
+        <header className="bg-slate-100 p-2 flex justify-between items-center">
           <span className="text-2xl">NextJS + Prisma</span>
+          <Link href="/create-post">Create</Link>
         </header>
         {children}
       </body>
