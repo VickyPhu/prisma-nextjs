@@ -6,7 +6,7 @@ async function main() {
     update: {},
     create: {
       name: "Mysan",
-      post: {
+      posts: {
         create: [
           {
             title: "Cats are fun!",
@@ -31,7 +31,7 @@ async function main() {
     update: {},
     create: {
       name: "Anna",
-      post: {
+      posts: {
         create: [
           {
             title: "Tattoos are fun!",
