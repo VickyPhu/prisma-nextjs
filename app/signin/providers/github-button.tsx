@@ -1,6 +1,6 @@
 "use client";
 
-import { signIn } from "@/app/auth-client";
+import { signIn } from "@/app/auth/auth-client";
 
 export default function GithubButton() {
 	return (
