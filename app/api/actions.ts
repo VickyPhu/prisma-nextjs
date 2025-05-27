@@ -2,15 +2,21 @@
 
 import { db } from "@/prisma/client";
 import { revalidatePath } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { auth } from "../auth/auth";
 import { PostCreate, PostSchema } from "./schemas";
 
 export const savePost = async (data: PostCreate) => {
-  // todo: check if user has access to this endpoint
-  const postData = PostSchema.parse(data);
-  await db.post.create({ data: { ...postData, authorId: 1 } });
-  // todo: get authorId from logged in user...
+	const session = await auth.api.getSession({
+		headers: await headers(),
+	});
+	if (!session) throw new Error("Not logged in...");
+	// todo: check if user has access to this endpoint
+	const postData = PostSchema.parse(data);
+	await db.post.create({ data: { ...postData, authorId: session.user.id } });
+	// todo: get authorId from logged in user
 
-  revalidatePath("/");
-  redirect("/");
+	revalidatePath("/");
+	redirect("/");
 };
